@@ -1,0 +1,9 @@
+import { JsonLd } from "@/components/JsonLd";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <JsonLd />
+    </div>
+  );
+}

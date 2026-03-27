@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 220 10% 96%;
+
+    --card: 220 15% 10%;
+    --card-foreground: 220 10% 96%;
+
+    --popover: 220 15% 10%;
+    --popover-foreground: 220 10% 96%;
+
+    /* Vermelho da marca: entre o original (85% 50%) e o tom mais suave */
+    --primary: 5 78% 51%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 15%;
+    --secondary-foreground: 220 10% 90%;
+
+    --muted: 220 10% 18%;
+    --muted-foreground: 220 8% 55%;
+
+    --accent: 45 80% 65%;
+    --accent-foreground: 220 20% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 16%;
+    --input: 220 10% 18%;
+    --ring: 5 78% 51%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 220 10% 90%;
+    --sidebar-primary: 5 78% 51%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 15%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 10% 18%;
+    --sidebar-ring: 5 78% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Ancoras + scroll programático respeitam o header fixo (h-14 = 3.5rem) */
+  section[id] {
+    scroll-margin-top: 3.5rem;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+}
+
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 1.5px hsl(var(--foreground));
+    color: transparent;
+  }
+
+  .grid-pulse {
+    background-image:
+      linear-gradient(hsl(var(--muted) / 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--muted) / 0.15) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
